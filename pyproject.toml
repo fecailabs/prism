@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism"
+version = "1.0.0"
+description = "iOS application acquisition and static analysis workbench for security researchers"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.58",
+    "rich>=13",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+store = ["ipatool-py>=0.4"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+prism = "prism.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prism*"]
+
+[tool.setuptools.package-data]
+prism = ["tui.tcss"]
+
+[tool.pytest.ini_options]
+python_files = "test*.py"
+testpaths = ["tests"]
